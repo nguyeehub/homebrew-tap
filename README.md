@@ -8,6 +8,8 @@ brew install --cask nguyeehub/tap/notch-drawer
 
 The cask verifies the release archive’s SHA-256 checksum, builds locally with Swift and installs **Notch Drawer** in **Applications**. Open it in Finder or Spotlight and allow Accessibility when prompted.
 
+Open Notch Drawer once from Applications after updating. It starts quietly when you sign in. Right-click **Refresh** or the smiling menu bar button to toggle [Open at Login](https://github.com/nguyeehub/notch-drawer#open-at-login).
+
 Quit the app before updating with `brew upgrade --cask notch-drawer` or removing it with `brew uninstall --cask notch-drawer`.
 
 ## Switching from the original formula

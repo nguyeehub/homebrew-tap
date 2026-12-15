@@ -1,8 +1,8 @@
 class NotchDrawer < Formula
   desc "Open hidden menu bar apps from the MacBook notch or a menu bar button"
   homepage "https://github.com/nguyeehub/notch-drawer"
-  url "https://github.com/nguyeehub/notch-drawer/archive/refs/tags/v0.1.2.tar.gz"
-  sha256 "98c3c77f257d41dfb0d021c01e3d5893803b82f83cf86ceb818ceceba3abf381"
+  url "https://github.com/nguyeehub/notch-drawer/archive/refs/tags/v0.1.3.tar.gz"
+  sha256 "da598623990696c05fb21d5411c429117ad2669b5a1a683b27eb741a00345a1b"
 
   depends_on macos: :sonoma
 
