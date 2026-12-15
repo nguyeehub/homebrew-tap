@@ -1,0 +1,22 @@
+name: Test Homebrew installation
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  install:
+    runs-on: macos-15
+    timeout-minutes: 15
+    steps:
+      - name: Install from the public tap
+        run: brew install nguyeehub/tap/notch-drawer
+      - name: Check the installed app and launcher
+        run: |
+          brew test nguyeehub/tap/notch-drawer
+          command -v notch-drawer
+          sh -n "$(command -v notch-drawer)"
+          test -x "$(brew --prefix notch-drawer)/libexec/Notch Drawer.app/Contents/MacOS/NotchDrawer"
