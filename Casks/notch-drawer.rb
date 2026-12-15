@@ -1,6 +1,6 @@
 cask "notch-drawer" do
-  version "0.1.3"
-  sha256 "da598623990696c05fb21d5411c429117ad2669b5a1a683b27eb741a00345a1b"
+  version "0.1.4"
+  sha256 "58f9e6f1580d2bf7531c95203c5455f566d583e3944eaadc7dbd41b47b9542bf"
 
   url "https://github.com/nguyeehub/notch-drawer/archive/refs/tags/v#{version}.tar.gz"
   name "Notch Drawer"
@@ -21,6 +21,6 @@ cask "notch-drawer" do
 
   caveats <<~EOS
     Open Notch Drawer from Applications and enable Accessibility when prompted.
-    Open at Login is enabled by default. Right-click Refresh to change it.
+    Open at Login and daily update checks are on by default. Right-click Refresh to change them.
   EOS
 end

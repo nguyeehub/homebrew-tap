@@ -10,7 +10,9 @@ The cask verifies the release archive’s SHA-256 checksum, builds locally with 
 
 Open Notch Drawer once from Applications after updating. It starts quietly when you sign in. Right-click **Refresh** or the smiling menu bar button to toggle [Open at Login](https://github.com/nguyeehub/notch-drawer#open-at-login).
 
-Quit the app before updating with `brew upgrade --cask notch-drawer` or removing it with `brew uninstall --cask notch-drawer`.
+Starting with v0.1.4, Notch Drawer checks GitHub daily. Click the download arrow in the drawer and choose **Update & Relaunch** to update using Homebrew. Right-click **Refresh** to check manually or disable automatic checks. [Update guide](https://github.com/nguyeehub/notch-drawer#updates).
+
+For earlier cask installations, quit the app and run `brew update && brew upgrade --cask notch-drawer` once. To remove it, quit and run `brew uninstall --cask notch-drawer`.
 
 ## Switching from the original formula
 

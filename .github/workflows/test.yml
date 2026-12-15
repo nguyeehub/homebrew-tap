@@ -32,6 +32,8 @@ jobs:
           app="/Applications/Notch Drawer.app"
           test -x "$app/Contents/MacOS/NotchDrawer"
           codesign --verify --strict "$app"
-          brew upgrade --cask notch-drawer
+          version=$(plutil -extract CFBundleShortVersionString raw "$app/Contents/Info.plist")
+          test -L "$(brew --caskroom)/notch-drawer/$version/notch-drawer-$version/build/Notch Drawer.app"
+          brew upgrade --cask nguyeehub/tap/notch-drawer
           brew uninstall --cask notch-drawer
           test ! -e "$app"
