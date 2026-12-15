@@ -1,17 +1,21 @@
 # Notch Drawer for Homebrew
 
-Install [Notch Drawer](https://github.com/nguyeehub/notch-drawer) on macOS 14 or later with [Homebrew](https://brew.sh) and current Xcode Command Line Tools.
+Use [Homebrew](https://brew.sh) and current Xcode Command Line Tools on macOS 14 or later.
 
 ```sh
-brew install nguyeehub/tap/notch-drawer
+brew install --cask nguyeehub/tap/notch-drawer
 ```
 
-The formula checks the release source archive against its SHA-256 digest and builds the app locally with Swift. Homebrew manages its own copy outside Applications.
+The cask verifies the release archive’s SHA-256 checksum, builds locally with Swift and installs **Notch Drawer** in **Applications**. Open it in Finder or Spotlight and allow Accessibility when prompted.
 
-Quit any other copy, run `notch-drawer` and allow Accessibility when prompted. [Read the setup guide](https://github.com/nguyeehub/notch-drawer#install).
+Quit the app before updating with `brew upgrade --cask notch-drawer` or removing it with `brew uninstall --cask notch-drawer`.
 
-Quit the app before upgrading with `brew upgrade notch-drawer` or removing it with `brew uninstall notch-drawer`.
+## Switching from the original formula
 
-## Maintaining the formula
+Quit the app. If you previously installed with Homebrew without `--cask`, run `brew uninstall --formula notch-drawer` before the install command above. If you already have a manual copy in Applications, move it somewhere safe first. [Full setup guide](https://github.com/nguyeehub/notch-drawer#install).
 
-For each new release, update the tag and SHA-256 in `Formula/notch-drawer.rb`. Test a clean installation and run `brew test nguyeehub/tap/notch-drawer` to verify the installed version and signature.
+The original Terminal launcher remains available through `brew install --formula nguyeehub/tap/notch-drawer`.
+
+## Maintaining the tap
+
+For each release, update the version and SHA-256 in both `Casks/notch-drawer.rb` and `Formula/notch-drawer.rb`. GitHub Actions checks both install methods on macOS.

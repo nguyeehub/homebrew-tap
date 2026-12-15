@@ -13,10 +13,25 @@ jobs:
     timeout-minutes: 15
     steps:
       - name: Install from the public tap
-        run: brew install nguyeehub/tap/notch-drawer
+        run: brew install --formula nguyeehub/tap/notch-drawer
       - name: Check the installed app and launcher
         run: |
           brew test nguyeehub/tap/notch-drawer
           command -v notch-drawer
           sh -n "$(command -v notch-drawer)"
           test -x "$(brew --prefix notch-drawer)/libexec/Notch Drawer.app/Contents/MacOS/NotchDrawer"
+
+  applications:
+    runs-on: macos-15
+    timeout-minutes: 15
+    steps:
+      - name: Install into Applications
+        run: brew install --cask nguyeehub/tap/notch-drawer
+      - name: Check the app, upgrade and uninstall
+        run: |
+          app="/Applications/Notch Drawer.app"
+          test -x "$app/Contents/MacOS/NotchDrawer"
+          codesign --verify --strict "$app"
+          brew upgrade --cask notch-drawer
+          brew uninstall --cask notch-drawer
+          test ! -e "$app"

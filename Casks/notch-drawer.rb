@@ -7,12 +7,14 @@ cask "notch-drawer" do
   desc "Open hidden menu bar apps from the MacBook notch or a menu bar button"
   homepage "https://github.com/nguyeehub/notch-drawer/"
 
-  depends_on macos: ">= :sonoma"
+  depends_on macos: :sonoma
 
   preflight do
-    system_command "/bin/bash",
-                   args: [staged_path/"notch-drawer-#{version}/build.sh"],
-                   env: { "SIGN_IDENTITY" => "-", "SWIFT_MODULE_CACHE_PATH" => "#{Dir.tmpdir}/notch-drawer-swift-cache" }
+    Dir.mktmpdir("notch-drawer-swift") do |cache|
+      system_command "/bin/bash",
+                     args: [staged_path/"notch-drawer-#{version}/build.sh"],
+                     env:  { "SIGN_IDENTITY" => "-", "SWIFT_MODULE_CACHE_PATH" => cache }
+    end
   end
 
   app "notch-drawer-#{version}/build/Notch Drawer.app"
